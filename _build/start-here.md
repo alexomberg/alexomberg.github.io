@@ -1,3 +1,11 @@
+## Start with a question or a concept
+
+If you want to see philosophy at work in an ordinary conversation, begin with [What makes a disagreement worth having?](/essays/what-makes-a-disagreement-worth-having/) A dispute about swimming pool hours shows how finding the question you share can make the argument worth continuing.
+
+If you're looking for an introduction to a branch of philosophy, try [What is epistemology?](/explainers/what-is-epistemology/) It takes you through belief, evidence, and the difference between knowing something and getting it right by luck.
+
+You can also start with a book. Pick the question below that you’d most like to spend time with.
+
 ## I want to get better at following an argument
 
 Start with **Thinking Like a Philosopher** for reasoning, assumptions and thought experiments. If your question is how we justify what we believe, **What Can We Know?** takes you further into knowledge and doubt.

@@ -32,9 +32,12 @@ def person_ld():
     return d
 
 
-def page(path, title, description, body, current=None, extra_ld=None, robots=None):
+def page(path, title, description, body, current=None, extra_ld=None, robots=None, social_image=None, og_type="website"):
     full_title = "Alex Omberg" if title is None else f"{title} · Alex Omberg"
     url = SITE_URL + path
+    image_path, image_w, image_h, image_alt = social_image or (
+        "/assets/img/og-card.png", 1200, 630, "Alex Omberg owl mark and wordmark on warm paper"
+    )
     lds = [person_ld()] + (extra_ld or [])
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     nav = "".join(
@@ -51,19 +54,19 @@ def page(path, title, description, body, current=None, extra_ld=None, robots=Non
 <meta name="author" content="Alex Omberg">
 {f'<meta name="robots" content="{robots}">' if robots else ''}
 <link rel="canonical" href="{url}">{me_links}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Alex Omberg">
 <meta property="og:title" content="{e(title or 'Alex Omberg')}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE_URL}/assets/img/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Alex Omberg owl mark and wordmark on warm paper">
+<meta property="og:image" content="{SITE_URL}{e(image_path)}">
+<meta property="og:image:width" content="{image_w}">
+<meta property="og:image:height" content="{image_h}">
+<meta property="og:image:alt" content="{e(image_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title or 'Alex Omberg')}">
 <meta name="twitter:description" content="{e(description)}">
-<meta name="twitter:image" content="{SITE_URL}/assets/img/og-card.png">
+<meta name="twitter:image" content="{SITE_URL}{e(image_path)}">
 <meta name="theme-color" content="#FFFFFA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -306,6 +309,78 @@ def build_letters():
  <p>{e(CONFIG['newsletter_blurb'])}</p>{signup_form('letters')}</section></div>"""
     write("letters/index.html", page("/letters/", "Letters", "Fortnightly letters from Alex Omberg on philosophical questions, with clear explanations and room to disagree.", body, current="/letters/"))
 
+ARTICLE_SECTIONS = {
+    "essays": ("Essays", "A philosophical question, an argument to follow, and room to disagree."),
+    "explainers": ("Explainers", "Clear introductions to philosophical ideas and the debates around them."),
+}
+
+
+def public_articles():
+    articles = json.loads((BUILD / "articles.json").read_text())
+    seen = set()
+    for item in articles:
+        key = item["section"], item["slug"]
+        if key[0] not in ARTICLE_SECTIONS or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key[1]) or key in seen:
+            raise ValueError(f"Invalid or duplicate article path: {key}")
+        seen.add(key)
+        date.fromisoformat(item["date"])
+        if not item["alt"].strip() or not (ROOT / item["image"].lstrip("/")).is_file():
+            raise ValueError(f"Article illustration or alt text missing: {key}")
+    return sorted(articles, key=lambda x: x["date"], reverse=True)
+
+
+def article_path(item):
+    return f"/{item['section']}/{item['slug']}/"
+
+
+def build_articles(articles):
+    for section, (label, description) in ARTICLE_SECTIONS.items():
+        section_path = f"/{section}/"
+        entries = []
+        for item in articles:
+            if item["section"] != section:
+                continue
+            path, title = article_path(item), item["title"]
+            text = markdown.markdown((BUILD / "articles" / (item["slug"] + ".md")).read_text())
+            sources = markdown.markdown(item["sources"]) if item.get("sources") else ""
+            note = f'<aside class="source-note" aria-label="Sources"><h2>Sources and further reading</h2>{sources}</aside>' if sources else ""
+            image, alt, published = item["image"], item["alt"], item["date"]
+            metadata = {
+                "@context": "https://schema.org", "@type": "Article", "headline": title,
+                "description": item["description"], "datePublished": published,
+                "author": {"@id": SITE_URL + "/#author"}, "mainEntityOfPage": SITE_URL + path,
+                "image": SITE_URL + image,
+            }
+            body = f"""<div class="wrap letter-page"><article>
+ <header class="page-head stack-tight">
+  <a class="ao-link" href="{section_path}">{label}</a>
+  <h1 class="title-1">{e(title)}</h1>
+  <p class="muted">By Alex Omberg · <time datetime="{published}">{published}</time></p>
+ </header>
+ <figure class="article-art"><img src="{e(image)}" alt="{e(alt)}" width="1536" height="1024" decoding="async"></figure>
+ <div class="ao-prose">{text}{note}</div>
+ </article>
+ <section class="letter-signup" aria-labelledby="article-signup-title">
+  <h2 class="title-2" id="article-signup-title">A letter every other week</h2>
+  <p>{e(CONFIG['newsletter_blurb'])}</p>
+  <p><a class="ao-link" href="/#newsletter">Get the letters by email</a></p>
+ </section></div>"""
+            write(path.strip("/") + "/index.html", page(
+                path, title, item["description"], body, extra_ld=[metadata],
+                social_image=(image, 1536, 1024, alt), og_type="article",
+            ))
+            entries.append(
+                f'<li><h2 class="title-2"><a class="ao-link" href="{path}">{e(title)}</a></h2>'
+                f'<p>{e(item["description"])}</p><time datetime="{published}">{published}</time></li>'
+            )
+        listing = "".join(entries)
+        body = f"""<div class="wrap">
+ <header class="page-head stack-tight"><a class="ao-link" href="/start-here/">Start here</a>
+ <h1 class="title-1">{label}</h1><p class="lead">{description}</p></header>
+ <ul class="letter-list">{listing}</ul></div>"""
+        write(f"{section}/index.html", page(section_path, label, description, body))
+
+
 def build_about():
     body = f"""<div class="wrap">
  <div class="page-head stack-tight">
@@ -362,8 +437,11 @@ def build_404():
     write("404.html", page("/404.html", "Page not found", "Page not found.", body, robots="noindex"))
 
 
-def build_meta():
+def build_meta(articles=None):
     pages = ["/", "/start-here/", "/letters/", "/books/", "/about/", "/contact/"] + ["/letters/" + x["slug"] + "/" for x in published_letters()]
+    if articles:
+        pages += [f"/{section}/" for section in ARTICLE_SECTIONS]
+        pages += [article_path(item) for item in articles]
     today = date.today().isoformat()
     urls = "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{today}</lastmod></url>" for p in pages)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
@@ -373,5 +451,8 @@ def build_meta():
 
 
 if __name__ == "__main__":
-    build_home(); build_reading_guide(); build_letters(); build_books(); build_about(); build_contact(); build_privacy(); build_404(); build_meta()
+    articles = public_articles()
+    build_home(); build_reading_guide(); build_letters(); build_articles(articles)
+    build_books(); build_about(); build_contact(); build_privacy(); build_404()
+    build_meta(articles)
     print(f"Built {len(BOOKS)} books into {ROOT}")
