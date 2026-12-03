@@ -1,0 +1,22 @@
+[
+  {
+    "section": "essays",
+    "slug": "what-makes-a-disagreement-worth-having",
+    "title": "What makes a disagreement worth having?",
+    "description": "A dispute about swimming pool hours shows how to spot when two people are answering different questions and find the disagreement worth having.",
+    "date": "2026-12-03",
+    "image": "/assets/img/articles/what-makes-a-disagreement-worth-having.jpg",
+    "alt": "Two swimmers in parallel pool lanes, separated by an orange lane rope.",
+    "sources": ""
+  },
+  {
+    "section": "explainers",
+    "slug": "what-is-epistemology",
+    "title": "What is epistemology?",
+    "description": "A beginner’s guide to epistemology, from belief and evidence to the Gettier problem, kinds of knowledge, and the debates that shape the field.",
+    "date": "2026-12-03",
+    "image": "/assets/img/articles/what-is-epistemology.jpg",
+    "alt": "A wooden pendulum clock with orange hands pointing to ten.",
+    "sources": "- [Stanford Encyclopedia of Philosophy, Epistemology](https://plato.stanford.edu/entries/epistemology/)\n- [Edmund Gettier, Is Justified True Belief Knowledge? (1963)](https://www.fhs.unizg.hr/_download/repository/Gettier.pdf)\n- [Stanford Encyclopedia of Philosophy, The Analysis of Knowledge](https://plato.stanford.edu/entries/knowledge-analysis/)\n- [Stanford Encyclopedia of Philosophy, A Priori Justification and Knowledge](https://plato.stanford.edu/entries/apriori/)\n- [Stanford Encyclopedia of Philosophy, Rationalism vs. Empiricism](https://plato.stanford.edu/entries/rationalism-empiricism/)\n\nThe library and timetable examples are original. The stopped clock is a familiar thought experiment adapted to the library setting and is separate from Gettier’s published examples."
+  }
+]

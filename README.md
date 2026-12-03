@@ -28,7 +28,11 @@ Rebuild and commit both the source and generated files. The build creates the ar
 
 This is a public repository, and `.nojekyll` means build-source files may also be served by Pages. Keep private or unapproved drafts outside this repository. A draft status is not access control.
 
-The archive intentionally starts empty. Add the first approved letter before launching the content pilot. The existing Kit destination is preserved; successful signup, confirmation and delivery still require an end-to-end test.
+The first planned newsletter letter is in Week 2. Essays and explainers are available through the reading guide before then. The Kit signup destination is unchanged.
+
+## Essays and explainers
+
+Add approved article Markdown under `_build/articles/` and register it in `_build/articles.json`. Use `essays` or `explainers` as the section and include the actual publication date, illustration path and alt text. The template uses a 1536 × 1024 illustration and shares it in the page metadata. Rebuild and commit the sources, generated article and section pages, sitemap and assets together.
 
 Preview locally with `python3 -m http.server 8765 --bind 127.0.0.1`. Run `python3 -m unittest discover -s _build/tests` to validate letter generation and internal links. Publish only through the existing approved deployment process; building locally does not publish.
 
