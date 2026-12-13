@@ -18,5 +18,15 @@
     "image": "/assets/img/articles/what-is-epistemology.jpg",
     "alt": "A wooden pendulum clock with orange hands pointing to ten.",
     "sources": "- [Stanford Encyclopedia of Philosophy, Epistemology](https://plato.stanford.edu/entries/epistemology/)\n- [Edmund Gettier, Is Justified True Belief Knowledge? (1963)](https://www.fhs.unizg.hr/_download/repository/Gettier.pdf)\n- [Stanford Encyclopedia of Philosophy, The Analysis of Knowledge](https://plato.stanford.edu/entries/knowledge-analysis/)\n- [Stanford Encyclopedia of Philosophy, A Priori Justification and Knowledge](https://plato.stanford.edu/entries/apriori/)\n- [Stanford Encyclopedia of Philosophy, Rationalism vs. Empiricism](https://plato.stanford.edu/entries/rationalism-empiricism/)\n\nThe library and timetable examples are original. The stopped clock is a familiar thought experiment adapted to the library setting and is separate from Gettier’s published examples."
+  },
+  {
+    "section": "essays",
+    "slug": "the-same-mistake",
+    "title": "The same mistake, a different outcome",
+    "description": "An introduction to moral luck through two equally careless choices, different outcomes, and the distinction between blame and repair.",
+    "date": "2026-12-13",
+    "image": "/assets/img/articles/the-same-mistake.jpg",
+    "alt": "Two sets of wheel tracks. One ends at a brick wall and the other beside a tipped bag of groceries.",
+    "sources": "Background reading: [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/moral-luck/). The examples and conclusions here are my own applications; this piece contains no direct quotations."
   }
 ]
