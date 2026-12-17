@@ -28,5 +28,15 @@
     "image": "/assets/img/articles/the-same-mistake.jpg",
     "alt": "Two sets of wheel tracks. One ends at a brick wall and the other beside a tipped bag of groceries.",
     "sources": "Background reading: [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/moral-luck/). The examples and conclusions here are my own applications; this piece contains no direct quotations."
+  },
+  {
+    "section": "explainers",
+    "slug": "what-is-compatibilism",
+    "title": "What is compatibilism? Free will and determinism explained",
+    "description": "A beginner’s guide to compatibilism, causal determinism, Hume’s account of liberty and the debate about what makes a choice free.",
+    "date": "2026-12-17",
+    "image": "/assets/img/articles/what-is-compatibilism.jpg",
+    "alt": "A small boat with an orange sail beneath a sky of diagonal lines.",
+    "sources": "- [Stanford Encyclopedia of Philosophy: Compatibilism](https://plato.stanford.edu/entries/compatibilism/)\n- [Hume, An Enquiry concerning Human Understanding, §8, especially paragraph 23](https://davidhume.org/texts/e/8)\n- [Stanford Encyclopedia of Philosophy: Free Will, §2.4](https://plato.stanford.edu/entries/freewill/)\n\nThe everyday examples are original illustrations. The philosophical positions are paraphrased; no direct quotations are reproduced."
   }
 ]
