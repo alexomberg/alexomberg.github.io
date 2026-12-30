@@ -48,5 +48,15 @@
     "image": "/assets/img/articles/learning-to-look.jpg",
     "alt": "Two prints show rows of black crescents. An orange ring singles out one crescent in the right print.",
     "sources": "Background reading: [David Hume, Of the Standard of Taste](https://davidhume.org/texts/empl1/st). The examples and conclusions here are my own applications; this piece contains no direct quotations."
+  },
+  {
+    "section": "explainers",
+    "slug": "rawls-veil-of-ignorance",
+    "title": "John Rawls’s veil of ignorance: what it means",
+    "description": "A beginner’s guide to Rawls’s veil of ignorance, the original position, and the principles of justice he argues people would choose.",
+    "date": "2026-12-30",
+    "image": "/assets/img/articles/rawls-veil-of-ignorance.jpg",
+    "alt": "A hand lifts an orange token over a cloth bag filled with pale tokens.",
+    "sources": "- [Rawls, A Theory of Justice, §3 (1971 excerpt)](https://home.csulb.edu/~cwallis/382/readings/160/TheoryofJusticenormal.html)\n- [Stanford Encyclopedia of Philosophy: Original Position](https://plato.stanford.edu/entries/original-position/)\n- [Stanford Encyclopedia of Philosophy: John Rawls, §§4.3 and 4.6](https://plato.stanford.edu/entries/rawls/)\n\nThe everyday examples are original illustrations. The philosophical positions are paraphrased; no direct quotations are reproduced."
   }
 ]
